@@ -1,14 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
-import { z } from "zod";
+import { z } from "astro/zod";
 
-const contentRoot = path.join(process.cwd(), "content");
+const contentRoot = path.resolve(process.cwd(), "content");
 
 const metadataSchema = z.object({
   title: z.string().min(1),
   author: z.string().min(1),
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-  sourceUrl: z.string().url(),
+  sourceUrl: z.url(),
   dateAdded: z.iso.date(),
   order: z.number().int(),
   description: z.string().min(1),
@@ -37,4 +37,3 @@ export function getEntries(): Entry[] {
     .map((entry) => readEntry(entry.name))
     .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 }
-
