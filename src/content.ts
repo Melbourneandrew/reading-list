@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { z } from "astro/zod";
 
-const contentRoot = path.resolve(process.cwd(), "../content");
+const contentRoot = path.resolve(process.cwd(), "content");
 
 const metadataSchema = z.object({
   title: z.string().min(1),
