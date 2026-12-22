@@ -4,10 +4,7 @@
   "assets": {
     "directory": "./dist"
   },
-  "routes": [
-    {
-      "pattern": "reading.melbourneandrew.com",
-      "custom_domain": true
-    }
-  ]
+  "routes": [],
+  "workers_dev": false,
+  "preview_urls": false
 }
